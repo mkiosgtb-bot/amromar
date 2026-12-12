@@ -99,6 +99,12 @@
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('mode') === 'register') toggleAuthMode('register');
         if (urlParams.get('grade')) document.getElementById('regGrade').value = urlParams.get('grade');
+
+        // لو الطالب مسجل دخول بالفعل يحوله مباشرة للوحة الطالب
+if (localStorage.getItem('amr_student')) {
+    window.location.href = 'dashboard.html';
+}
+
     </script>
 </body>
 </html>
