@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة تحكم مستر عمرو عمر | الإدارة الشاملة</title>
     <link rel="stylesheet" href="css/style.css">
-     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+   <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -24,7 +24,6 @@
     </nav>
 
     <div class="container">
-        <!-- أزرار التنقل بين أقسام لوحة التحكم -->
         <div class="admin-tabs">
             <button class="tab-btn active" onclick="switchTab('tab-courses', this)">📚 الكورسات والحصص</button>
             <button class="tab-btn" onclick="switchTab('tab-exams', this)">🤖 الامتحانات والذكاء الاصطناعي</button>
@@ -35,8 +34,7 @@
 
         <!-- 1. قسم الكورسات والحصص -->
         <div id="tab-courses" class="tab-content active">
-            <div class="grid-3">
-                <!-- إضافة كورس / باب جديد -->
+            <div class="grid-3" style="margin-bottom: 30px;">
                 <div class="card">
                     <h3 style="color: var(--primary); margin-bottom: 15px;">➕ إضافة كورس / باب جديد</h3>
                     <form id="addCourseForm">
@@ -65,7 +63,6 @@
                     </form>
                 </div>
 
-                <!-- إضافة حصة وفيديو وملف PDF -->
                 <div class="card">
                     <h3 style="color: var(--accent); margin-bottom: 15px;">🎥 رفع حصة وفيديو جديد</h3>
                     <form id="addLessonForm">
@@ -91,12 +88,28 @@
                     </form>
                 </div>
             </div>
-        </div>
 
+            <!-- جدول الكورسات المنشورة مع زرار الحذف -->
+            <h3 style="color: var(--primary); margin-bottom: 15px;">📋 الكورسات المنشورة حالياً</h3>
+            <div class="table-responsive" style="margin-bottom: 30px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الكورس</th>
+                            <th>الصف الدراسي</th>
+                            <th>عدد الحصص</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coursesManageTable">
+                        <tr><td colspan="4" style="text-align:center;">جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
         <!-- 2. قسم الامتحانات والذكاء الاصطناعي -->
         <div id="tab-exams" class="tab-content">
-            <div class="grid-3">
-                <!-- إنشاء امتحان جديد -->
+            <div class="grid-3" style="margin-bottom: 30px;">
                 <div class="card">
                     <h3 style="color: var(--primary); margin-bottom: 15px;">📝 إنشاء امتحان جديد</h3>
                     <form id="addExamForm">
@@ -126,7 +139,7 @@
                         <button type="submit" class="btn btn-primary" style="width: 100%;">إنشاء الامتحان</button>
                     </form>
                 </div>
-                <!-- استخراج الأسئلة بالذكاء الاصطناعي من صورة الصفحة -->
+
                 <div class="card">
                     <h3 style="color: var(--success); margin-bottom: 15px;">🤖 تصوير صفحة بالـ AI (استخراج + رسم + شرح)</h3>
                     <div class="form-group">
@@ -145,7 +158,6 @@
                     <p id="aiStatus" style="margin-top: 12px; font-size: 0.9rem; color: var(--accent); text-align: center;"></p>
                 </div>
 
-                <!-- إضافة سؤال يدوي -->
                 <div class="card">
                     <h3 style="color: var(--primary); margin-bottom: 15px;">✍️ إضافة سؤال يدوي</h3>
                     <form id="manualQuestionForm">
@@ -190,6 +202,23 @@
                     </form>
                 </div>
             </div>
+            <!-- جدول الامتحانات المنشورة مع زرار الحذف -->
+            <h3 style="color: var(--accent); margin-bottom: 15px;">📋 الامتحانات المنشورة حالياً</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الامتحان</th>
+                            <th>الصف الدراسي</th>
+                            <th>المدة</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="examsManageTable">
+                        <tr><td colspan="4" style="text-align:center;">جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- 3. قسم توليد الأكواد اللانهائي -->
@@ -224,16 +253,17 @@
                             <th>الصف الدراسي</th>
                             <th>الحالة</th>
                             <th>تاريخ الإنشاء</th>
+                            <th>إجراء</th>
                         </tr>
                     </thead>
                     <tbody id="codesTableBody">
-                        <tr><td colspan="4" style="text-align:center;">جاري تحميل الأكواد...</td></tr>
+                        <tr><td colspan="5" style="text-align:center;">جاري تحميل الأكواد...</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- 4. قسم الطلاب المسجلين (متابعة لحظية) -->
+        <!-- 4. قسم الطلاب المسجلين -->
         <div id="tab-students" class="tab-content">
             <h3 style="color: var(--primary); margin-bottom: 15px;">👨‍🎓 سجل الطلاب المسجلين في المنصة</h3>
             <div class="table-responsive">
@@ -246,16 +276,17 @@
                             <th>الصف الدراسي</th>
                             <th>حالة التفعيل</th>
                             <th>تاريخ التسجيل</th>
+                            <th>إجراء</th>
                         </tr>
                     </thead>
                     <tbody id="studentsTableBody">
-                        <tr><td colspan="6" style="text-align:center;">جاري تحميل بيانات الطلاب...</td></tr>
+                        <tr><td colspan="7" style="text-align:center;">جاري تحميل بيانات الطلاب...</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- 5. قسم نتائج الامتحانات (متابعة لحظية) -->
+        <!-- 5. قسم نتائج الامتحانات -->
         <div id="tab-results" class="tab-content">
             <h3 style="color: var(--accent); margin-bottom: 15px;">📊 درجات الطلاب في الامتحانات</h3>
             <div class="table-responsive">
@@ -267,10 +298,11 @@
                             <th>الامتحان</th>
                             <th>الدرجة</th>
                             <th>وقت التسليم</th>
+                            <th>إجراء</th>
                         </tr>
                     </thead>
                     <tbody id="resultsTableBody">
-                        <tr><td colspan="5" style="text-align:center;">جاري تحميل النتائج...</td></tr>
+                        <tr><td colspan="6" style="text-align:center;">جاري تحميل النتائج...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -281,3 +313,4 @@
     <script src="js/admin.js?v=2"></script>
 </body>
 </html>
+
