@@ -231,8 +231,7 @@ async function processPageWithAI() {
                 }]
             })
         });
-
-            const result = await response.json();
+        const result = await response.json();
         if (!response.ok || result.error) {
             throw new Error(result.error ? result.error.message : 'فشل الاتصال بخادم الذكاء الاصطناعي');
         }
@@ -240,7 +239,6 @@ async function processPageWithAI() {
         rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
 
 
-        
         const questionsArray = JSON.parse(rawText);
         const formattedQuestions = questionsArray.map(q => ({
             exam_id: examId,
@@ -428,4 +426,5 @@ function showLiveNotification(msg) {
     badge.style.display = 'inline-block';
     setTimeout(() => { badge.style.display = 'none'; }, 6000);
 }
+
 
