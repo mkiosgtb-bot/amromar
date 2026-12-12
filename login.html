@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول الطلاب | منصة أ/ عمرو عمر</title>
+    <link rel="stylesheet" href="css/style.css">
+ <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">⚗️</div>
+            <div class="brand-text">
+                <h1>منصة أ/ عمرو عمر</h1>
+                <span>بوابة الطلاب</span>
+            </div>
+        </a>
+    </nav>
+
+    <div class="container">
+        <div class="form-box">
+            <div style="display: flex; gap: 10px; margin-bottom: 25px;">
+                <button type="button" id="showLoginBtn" class="btn btn-primary" style="flex: 1;" onclick="toggleAuthMode('login')">تسجيل الدخول</button>
+                <button type="button" id="showRegBtn" class="btn btn-outline" style="flex: 1;" onclick="toggleAuthMode('register')">حساب جديد</button>
+            </div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <form id="studentLoginForm">
+                <div class="form-group">
+                    <label>رقم هاتف الطالب</label>
+                    <input type="tel" id="loginPhone" class="form-control" placeholder="01xxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">دخول المنصة</button>
+            </form>
+
+            <!-- نموذج إنشاء حساب جديد -->
+            <form id="studentRegisterForm" style="display: none;">
+                <div class="form-group">
+                    <label>اسم الطالب ثلاثي</label>
+                    <input type="text" id="regName" class="form-control" placeholder="اكتب اسمك بالكامل" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتف الطالب (سيكون اسم المستخدم)</label>
+                    <input type="tel" id="regPhone" class="form-control" placeholder="01xxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتف ولي الأمر</label>
+                    <input type="tel" id="regParentPhone" class="form-control" placeholder="01xxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>الصف الدراسي</label>
+                    <select id="regGrade" class="form-control" required>
+                        <option value="1">الصف الأول الثانوي</option>
+                        <option value="2">الصف الثاني الثانوي - بكالوريا</option>
+                        <option value="3">الصف الثالث الثانوي - بكالوريا</option>
+                        <option value="4">الصف الثالث الثانوي - عام</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="regPassword" class="form-control" placeholder="اختر كلمة مرور قوية" required>
+                </div>
+                <button type="submit" class="btn btn-accent" style="width: 100%;">إنشاء الحساب والدخول</button>
+            </form>
+
+            <div id="authMsg" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function toggleAuthMode(mode) {
+            const loginForm = document.getElementById('studentLoginForm');
+            const regForm = document.getElementById('studentRegisterForm');
+            const loginBtn = document.getElementById('showLoginBtn');
+            const regBtn = document.getElementById('showRegBtn');
+
+            if (mode === 'register') {
+                loginForm.style.display = 'none';
+                regForm.style.display = 'block';
+                regBtn.className = 'btn btn-primary';
+                loginBtn.className = 'btn btn-outline';
+            } else {
+                loginForm.style.display = 'block';
+                regForm.style.display = 'none';
+                loginBtn.className = 'btn btn-primary';
+                regBtn.className = 'btn btn-outline';
+            }
+        }
+
+        // فتح التبويب المناسب من رابط الصفحة الرئيسية
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('mode') === 'register') toggleAuthMode('register');
+        if (urlParams.get('grade')) document.getElementById('regGrade').value = urlParams.get('grade');
+    </script>
+</body>
+</html>

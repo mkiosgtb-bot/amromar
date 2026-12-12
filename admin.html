@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم مستر عمرو عمر | الإدارة الشاملة</title>
+    <link rel="stylesheet" href="css/style.css">
+     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">⚗️</div>
+            <div class="brand-text">
+                <h1>لوحة تحكم أ/ عمرو عمر</h1>
+                <span>نظام إدارة منصة الكيمياء</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <span id="liveAlertBadge" class="badge badge-success" style="display:none;">🔔 تحديث جديد!</span>
+            <button class="btn btn-danger" onclick="logoutAdmin()">تسجيل خروج</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- أزرار التنقل بين أقسام لوحة التحكم -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTab('tab-courses', this)">📚 الكورسات والحصص</button>
+            <button class="tab-btn" onclick="switchTab('tab-exams', this)">🤖 الامتحانات والذكاء الاصطناعي</button>
+            <button class="tab-btn" onclick="switchTab('tab-codes', this)">🎟️ توليد الأكواد اللانهائي</button>
+            <button class="tab-btn" onclick="switchTab('tab-students', this)">👨‍🎓 الطلاب المسجلين</button>
+            <button class="tab-btn" onclick="switchTab('tab-results', this)">📊 نتائج الامتحانات</button>
+        </div>
+
+        <!-- 1. قسم الكورسات والحصص -->
+        <div id="tab-courses" class="tab-content active">
+            <div class="grid-3">
+                <!-- إضافة كورس / باب جديد -->
+                <div class="card">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">➕ إضافة كورس / باب جديد</h3>
+                    <form id="addCourseForm">
+                        <div class="form-group">
+                            <label>الصف الدراسي</label>
+                            <select id="courseGrade" class="form-control" required>
+                                <option value="1">الصف الأول الثانوي</option>
+                                <option value="2">الصف الثاني الثانوي - بكالوريا</option>
+                                <option value="3">الصف الثالث الثانوي - بكالوريا</option>
+                                <option value="4">الصف الثالث الثانوي - عام</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>اسم الكورس / الباب</label>
+                            <input type="text" id="courseTitle" class="form-control" placeholder="مثال: الباب الأول - العناصر الانتقالية" required>
+                        </div>
+                        <div class="form-group">
+                            <label>وصف مختصر</label>
+                            <input type="text" id="courseDesc" class="form-control" placeholder="شرح تفصيلي وحل أفكار المستويات العليا">
+                        </div>
+                        <div class="form-group">
+                            <label>رابط صورة الغلاف (اختياري)</label>
+                            <input type="url" id="courseCover" class="form-control" placeholder="https://...">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">حفظ الكورس</button>
+                    </form>
+                </div>
+
+                <!-- إضافة حصة وفيديو وملف PDF -->
+                <div class="card">
+                    <h3 style="color: var(--accent); margin-bottom: 15px;">🎥 رفع حصة وفيديو جديد</h3>
+                    <form id="addLessonForm">
+                        <div class="form-group">
+                            <label>اختر الكورس التابع له</label>
+                            <select id="lessonCourseSelect" class="form-control" required>
+                                <option value="">جاري تحميل الكورسات...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>عنوان الحصة</label>
+                            <input type="text" id="lessonTitle" class="form-control" placeholder="مثال: المحاضرة الأولى - التركيب الإلكتروني" required>
+                        </div>
+                        <div class="form-group">
+                            <label>رابط الفيديو (YouTube أو رابط مباشر)</label>
+                            <input type="url" id="lessonVideo" class="form-control" placeholder="https://youtube.com..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>رابط ملزمة الشرح PDF (اختياري)</label>
+                            <input type="url" id="lessonPdf" class="form-control" placeholder="رابط Google Drive أو مباشر">
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width: 100%;">نشر الحصة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. قسم الامتحانات والذكاء الاصطناعي -->
+        <div id="tab-exams" class="tab-content">
+            <div class="grid-3">
+                <!-- إنشاء امتحان جديد -->
+                <div class="card">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">📝 إنشاء امتحان جديد</h3>
+                    <form id="addExamForm">
+                        <div class="form-group">
+                            <label>الصف الدراسي</label>
+                            <select id="examGrade" class="form-control" required>
+                                <option value="1">الصف الأول الثانوي</option>
+                                <option value="2">الصف الثاني الثانوي - بكالوريا</option>
+                                <option value="3">الصف الثالث الثانوي - بكالوريا</option>
+                                <option value="4">الصف الثالث الثانوي - عام</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ربط بحصة معينة (اختياري)</label>
+                            <select id="examLessonSelect" class="form-control">
+                                <option value="">امتحان شامل مستقل</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>عنوان الامتحان</label>
+                            <input type="text" id="examTitle" class="form-control" placeholder="مثال: اختبار شامل على الكيمياء العضوية" required>
+                        </div>
+                        <div class="form-group">
+                            <label>مدة الامتحان بالدقائق (اكتب 0 لوقت مفتوح)</label>
+                            <input type="number" id="examDuration" class="form-control" value="0" min="0" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">إنشاء الامتحان</button>
+                    </form>
+                </div>
+                <!-- استخراج الأسئلة بالذكاء الاصطناعي من صورة الصفحة -->
+                <div class="card">
+                    <h3 style="color: var(--success); margin-bottom: 15px;">🤖 تصوير صفحة بالـ AI (استخراج + رسم + شرح)</h3>
+                    <div class="form-group">
+                        <label>اختر الامتحان لإضافة الأسئلة له</label>
+                        <select id="aiExamSelect" class="form-control" required>
+                            <option value="">جاري تحميل الامتحانات...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ارفع صورة صفحة الكتاب أو الملزمة</label>
+                        <input type="file" id="pageImageInput" class="form-control" accept="image/*">
+                    </div>
+                    <button type="button" id="extractAiBtn" class="btn btn-success" style="width: 100%;" onclick="processPageWithAI()">
+                        ✨ استخراج الأسئلة ورسم الأشكال تلقائياً
+                    </button>
+                    <p id="aiStatus" style="margin-top: 12px; font-size: 0.9rem; color: var(--accent); text-align: center;"></p>
+                </div>
+
+                <!-- إضافة سؤال يدوي -->
+                <div class="card">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">✍️ إضافة سؤال يدوي</h3>
+                    <form id="manualQuestionForm">
+                        <div class="form-group">
+                            <label>اختر الامتحان</label>
+                            <select id="manualExamSelect" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>نص السؤال</label>
+                            <textarea id="qText" class="form-control" rows="2" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>الاختيار أ (A)</label>
+                            <input type="text" id="optA" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الاختيار ب (B)</label>
+                            <input type="text" id="optB" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الاختيار ج (C)</label>
+                            <input type="text" id="optC" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الاختيار د (D)</label>
+                            <input type="text" id="optD" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الإجابة الصحيحة</label>
+                            <select id="correctOpt" class="form-control" required>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>شرح الإجابة (يظهر للطالب عند الخطأ)</label>
+                            <textarea id="qExplanation" class="form-control" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">إضافة السؤال</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. قسم توليد الأكواد اللانهائي -->
+        <div id="tab-codes" class="tab-content">
+            <div class="card" style="margin-bottom: 25px;">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">🎟️ توليد أكواد تفعيل لا نهائية</h3>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>الصف الدراسي</label>
+                        <select id="codeGrade" class="form-control">
+                            <option value="1">الصف الأول الثانوي</option>
+                            <option value="2">الصف الثاني الثانوي - بكالوريا</option>
+                            <option value="3">الصف الثالث الثانوي - بكالوريا</option>
+                            <option value="4">الصف الثالث الثانوي - عام</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الأكواد المطلوب توليدها</label>
+                        <input type="number" id="codesCount" class="form-control" value="20" min="1" max="1000">
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <button class="btn btn-primary" style="width: 100%;" onclick="generateInfiniteCodes()">⚡ توليد الأكواد الآن</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الكود</th>
+                            <th>الصف الدراسي</th>
+                            <th>الحالة</th>
+                            <th>تاريخ الإنشاء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="codesTableBody">
+                        <tr><td colspan="4" style="text-align:center;">جاري تحميل الأكواد...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4. قسم الطلاب المسجلين (متابعة لحظية) -->
+        <div id="tab-students" class="tab-content">
+            <h3 style="color: var(--primary); margin-bottom: 15px;">👨‍🎓 سجل الطلاب المسجلين في المنصة</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب</th>
+                            <th>رقم الطالب</th>
+                            <th>رقم ولي الأمر</th>
+                            <th>الصف الدراسي</th>
+                            <th>حالة التفعيل</th>
+                            <th>تاريخ التسجيل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr><td colspan="6" style="text-align:center;">جاري تحميل بيانات الطلاب...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5. قسم نتائج الامتحانات (متابعة لحظية) -->
+        <div id="tab-results" class="tab-content">
+            <h3 style="color: var(--accent); margin-bottom: 15px;">📊 درجات الطلاب في الامتحانات</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب</th>
+                            <th>رقم الطالب</th>
+                            <th>الامتحان</th>
+                            <th>الدرجة</th>
+                            <th>وقت التسليم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <tr><td colspan="5" style="text-align:center;">جاري تحميل النتائج...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js?v=2"></script>
+</body>
+</html>

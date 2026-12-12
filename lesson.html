@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهدة الحصة | منصة أ/ عمرو عمر</title>
+    <link rel="stylesheet" href="css/style.css">
+     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="brand">
+            <div class="brand-icon">⚗️</div>
+            <div class="brand-text">
+                <h1>منصة أ/ عمرو عمر</h1>
+                <span>العودة للوحة الطالب ➔</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="dashboard.html" class="btn btn-outline">كل الحصص</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2 id="lessonPageTitle" style="color: var(--primary); margin-bottom: 20px;">جاري تحميل الحصة...</h2>
+            
+            <!-- مشغل الفيديو -->
+            <div id="videoContainer" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; border: 2px solid var(--border-color); background: #000; margin-bottom: 25px;">
+            </div>
+
+            <!-- أزرار الملزمة والامتحان -->
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+                <a id="pdfDownloadBtn" href="#" target="_blank" class="btn btn-accent" style="display: none;">
+                    📄 تحميل ملزمة الشرح (PDF)
+                </a>
+                <a id="lessonExamBtn" href="#" class="btn btn-success" style="display: none;">
+                    📝 ابدأ امتحان الحصة الآن (مدعوم بالـ AI)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            initLessonPage();
+        });
+    </script>
+</body>
+</html>

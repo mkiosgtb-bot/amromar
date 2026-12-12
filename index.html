@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أ/ عمرو عمر | ملك الكيمياء للثانوية العامة والبكالوريا</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">⚗️</div>
+            <div class="brand-text">
+                <h1>منصة أ/ عمرو عمر</h1>
+                <span>الكيمياء كما يجب أن تُفهم</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+            <a href="login.html?mode=register" class="btn btn-primary">اشترك الآن</a>
+        </div>
+    </nav>
+
+    <!-- الواجهة الرئيسية (Hero Section) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>افهم الكيمياء صح مع <span>مستر عمرو عمر</span></h2>
+            <p>
+                منصة تعليمية متكاملة تجمع بين الشرح المبسط، التجارب التفاعلية، وأقوى نظام امتحانات مدعوم بالذكاء الاصطناعي لتحليل أخطائك وشرحها خطوة بخطوة.
+            </p>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                <a href="login.html?mode=register" class="btn btn-primary" style="padding: 14px 32px; font-size: 1.1rem;">🚀 ابدأ رحلتك الآن</a>
+                <a href="#grades" class="btn btn-outline" style="padding: 14px 32px; font-size: 1.1rem;">📚 تصفح الصفوف الدراسية</a>
+            </div>
+        </div>
+
+        <div class="teacher-frame">
+            <div class="atom-orbit"></div>
+            <div class="atom-orbit-2"></div>
+            <img src="image/IMG_E2223.JPG" alt="مستر عمرو عمر" class="teacher-img" onerror="this.src='https://flaticon.com'">
+        </div>
+    </section>
+
+    <!-- قسم الصفوف الدراسية الأربعة -->
+    <section id="grades" class="container">
+        <h2 class="section-title">اختر صفك الدراسي</h2>
+        <div class="grid-4">
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 10px;">🧪</div>
+                <h3 style="color: var(--primary); margin-bottom: 10px;">الصف الأول الثانوي</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">تأسيس قوي في أساسيات الكيمياء والمعادلات والحساب الكيميائي.</p>
+                <a href="login.html?mode=register&grade=1" class="btn btn-outline" style="width: 100%;">دخول الصف الأول</a>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 10px;">⚛️</div>
+                <h3 style="color: var(--accent); margin-bottom: 10px;">الصف الثاني الثانوي - بكالوريا</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">بنية الذرة والجدول الدوري والروابط الكيميائية بأحدث نظام بكالوريا.</p>
+                <a href="login.html?mode=register&grade=2" class="btn btn-outline" style="width: 100%;">دخول ثانية بكالوريا</a>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 10px;">🧬</div>
+                <h3 style="color: var(--primary); margin-bottom: 10px;">الصف الثالث الثانوي - بكالوريا</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">شرح شامل وتدريبات مكثفة وامتحانات ذكية لنظام البكالوريا.</p>
+                <a href="login.html?mode=register&grade=3" class="btn btn-outline" style="width: 100%;">دخول ثالثة بكالوريا</a>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 10px;">🏆</div>
+                <h3 style="color: var(--success); margin-bottom: 10px;">الصف الثالث الثانوي - عام</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">المنهج الكامل للثانوية العامة من العناصر الانتقالية للكيمياء العضوية.</p>
+                <a href="login.html?mode=register&grade=4" class="btn btn-outline" style="width: 100%;">دخول ثالثة عام</a>
+            </div>
+        </div>
+    </section>
+
+       <footer style="text-align: center; padding: 30px; border-top: 1px solid var(--border-color); margin-top: 60px; color: var(--text-muted);">
+        <p style="margin-bottom: 12px;">جميع الحقوق محفوظة © 2026 | منصة أ/ عمرو عمر لتدريس الكيمياء</p>
+        <a href="secret-admin-login.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; border: 1px solid rgba(148, 163, 184, 0.2); padding: 5px 14px; border-radius: 8px; display: inline-block; transition: 0.3s;" onmouseover="this.style.borderColor='var(--primary)'; this.style.color='var(--primary)';" onmouseout="this.style.borderColor='rgba(148, 163, 184, 0.2)'; this.style.color='var(--text-muted)';">
+            ⚙️ لوحة تحكم المدرس
+        </a>
+    </footer>
+
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الطالب | منصة أ/ عمرو عمر</title>
+    <link rel="stylesheet" href="css/style.css">
+     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">⚗️</div>
+            <div class="brand-text">
+                <h1>منصة أ/ عمرو عمر</h1>
+                <span id="studentGradeBadge">جاري التحميل...</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <span id="studentNameNav" style="font-weight: bold; color: var(--primary);"></span>
+            <button class="btn btn-danger" onclick="logoutStudent()">خروج</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- صندوق تفعيل الكود (يظهر للطالب غير المفعل) -->
+        <div id="activationBox" class="form-box" style="display: none; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🔐</div>
+            <h2 style="color: var(--accent); margin-bottom: 10px;">تفعيل الاشتراك بالكود</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">
+                أدخل كود التفعيل الخاص بصفك الدراسي لفتح جميع الحصص والفيديوهات والامتحانات الذكية.
+            </p>
+            <div class="form-group">
+                <input type="text" id="activationCodeInput" class="form-control" placeholder="مثال: CHEM-G3-XXXXXXXX" style="text-align: center; font-family: monospace; font-size: 1.2rem; letter-spacing: 2px;">
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="activateStudentCode()">⚡ تفعيل الحساب الآن</button>
+            <p id="activationMsg" style="margin-top: 15px; font-weight: bold;"></p>
+        </div>
+
+        <!-- محتوى الطالب بعد التفعيل -->
+        <div id="studentContent" style="display: none;">
+            <h2 class="section-title">📚 الكورسات والأبواب المتاحة لصفك</h2>
+            <div id="coursesGrid" class="grid-3">
+                <p style="text-align: center; color: var(--text-muted);">جاري تحميل الكورسات...</p>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 60px;">🤖 الامتحانات الذكية الشاملة</h2>
+            <div id="examsGrid" class="grid-3">
+                <p style="text-align: center; color: var(--text-muted);">جاري تحميل الامتحانات...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            initStudentDashboard();
+        });
+    </script>
+</body>
+</html>

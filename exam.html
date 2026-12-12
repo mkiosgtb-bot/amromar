@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحان الذكي | منصة أ/ عمرو عمر</title>
+    <link rel="stylesheet" href="css/style.css">
+     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="brand">
+            <div class="brand-icon">⚗️</div>
+            <div class="brand-text">
+                <h1>منصة أ/ عمرو عمر</h1>
+                <span>نظام الامتحانات الذكي</span>
+            </div>
+        </a>
+    </nav>
+
+    <div class="container">
+        <!-- شريط عنوان الامتحان والتايمر -->
+        <div class="exam-header">
+            <div>
+                <h2 id="examTitleDisplay" style="color: var(--primary);">جاري تحميل الامتحان...</h2>
+                <span id="questionsCountDisplay" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+            </div>
+            <div class="timer-badge" id="timerDisplay">⏳ جاري الضبط...</div>
+        </div>
+
+        <!-- نتيجة الامتحان بعد التسليم -->
+        <div id="examResultBanner" class="card" style="display: none; text-align: center; border: 2px solid var(--success); margin-bottom: 30px;">
+            <h2 style="color: var(--success); font-size: 2rem; margin-bottom: 10px;">🎉 تم تسليم الامتحان بنجاح!</h2>
+            <p id="finalScoreText" style="font-size: 1.5rem; font-weight: 900; color: var(--accent); margin-bottom: 15px;"></p>
+            <p style="color: var(--text-muted);">راجع الأسئلة بالأسفل؛ أي سؤال أخطأت فيه ستجد تحته شرحاً مفصلاً من الذكاء الاصطناعي.</p>
+            <a href="dashboard.html" class="btn btn-primary" style="margin-top: 15px;">العودة للوحة الطالب</a>
+        </div>
+
+        <!-- حاوية الأسئلة والرسومات -->
+        <form id="examQuestionsForm">
+            <div id="questionsContainer"></div>
+            <button type="submit" id="submitExamBtn" class="btn btn-success" style="width: 100%; padding: 16px; font-size: 1.2rem; margin-top: 20px;">
+                ✅ تسليم الإجابات وعرض النتيجة والشرح
+            </button>
+        </form>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            initExamPage();
+        });
+    </script>
+</body>
+</html>
