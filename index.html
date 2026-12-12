@@ -85,6 +85,15 @@
         </a>
     </footer>
 
+    <script>
+    if (localStorage.getItem('amr_student')) {
+        const navLinks = document.querySelector('.nav-links');
+        if (navLinks) {
+            navLinks.innerHTML = `<a href="dashboard.html" class="btn btn-primary">🚀 دخول لوحتي التعليمية</a>`;
+        }
+    }
+</script>
+
 
 </body>
 </html>
