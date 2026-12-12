@@ -236,6 +236,12 @@ async function processPageWithAI() {
         let rawText = result.candidates[0].content.parts[0].text;
         rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
 
+const result = await response.json();
+if (!response.ok || result.error) {
+    throw new Error(result.error ? result.error.message : 'فشل الاتصال بخادم الذكاء الاصطناعي');
+}
+
+        
         const questionsArray = JSON.parse(rawText);
         const formattedQuestions = questionsArray.map(q => ({
             exam_id: examId,
